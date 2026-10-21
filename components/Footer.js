@@ -16,18 +16,18 @@ function Footer() {
         </div>
         <div className='flex flex-col gap-2 border-l border-[#ffffff5e] px-10 flex-1 justify-center'>
             <h2 className='opacity-50 font-bold text-lg'>Links :</h2>
-            <a target="_blank" rel="noreferrer" className='hover:underline' href="https://github.com/Lacamoura48"> My Github</a>
+            <a target="_blank" rel="noreferrer" className='hover:underline' href="https://github.com/jamal-dev10"> My Github</a>
             <a target="_blank" rel="noreferrer" className='hover:underline' href="#">My portfolio</a>
             <Link className='hover:underline' href="">See the plants</Link>
-            <a target="_blank" rel="noreferrer" className='hover:underline' href="https://discord.gg/gqdSSGksU6">My Discord</a>
+            <a target="_blank" rel="noreferrer" className='hover:underline' href="https://discord.gg/jamal19495"> My Discord</a>
         </div>
         <div className='flex flex-col px-10 border-l border-[#ffffff5e] justify-around flex-1 items-center'>
             <div className='flex gap-3'>
-            <a target="_blank" rel="noreferrer" className='cursor-pointer' href="https://github.com/Lacamoura48"><FontAwesomeIcon icon={faGithub} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
-               <a target="_blank" rel="noreferrer" href=""> <FontAwesomeIcon icon={faInstagram} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
-               <a target="_blank" rel="noreferrer" href=""> <FontAwesomeIcon icon={faFacebook} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
-               <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/anas-sghir-158766238"><FontAwesomeIcon icon={faLinkedin} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
-               <a target="_blank" rel="noreferrer" href="https://www.youtube.com/channel/UCM40mt0MTQp634y6XWX-Eug"> <FontAwesomeIcon icon={faYoutube} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
+            <a target="_blank" rel="noreferrer" className='cursor-pointer' href="https://github.com/jamal-dev10"><FontAwesomeIcon icon={faGithub} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
+               <a target="_blank" rel="noreferrer" href="https://www.instagram.com/jamal_e10/?hl=en"> <FontAwesomeIcon icon={faInstagram} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
+               <a target="_blank" rel="noreferrer" href="https://www.facebook.com/jamal.ezziouani/"> <FontAwesomeIcon icon={faFacebook} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
+               <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jamal-ezziouani-8ab707252"><FontAwesomeIcon icon={faLinkedin} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
+               <a target="_blank" rel="noreferrer" href="https://www.youtube.com/"> <FontAwesomeIcon icon={faYoutube} className="opacity-60 hover:opacity-100" style={{ fontSize: 25, color: "white" }} /></a>
 
             </div>
             <div className='flex gap-5'>
