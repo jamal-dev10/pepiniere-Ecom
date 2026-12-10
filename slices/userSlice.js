@@ -8,6 +8,10 @@ import cartSlice from "./cartSlice";
 
 export function signIn(email, password){
    return async (dispatch)=>{
+    if (!auth || !db) {
+      dispatch(userSlice.actions.SET_ERROR('Firebase authentication is not configured.'))
+      return
+    }
     signInWithEmailAndPassword(auth, email, password)
     .then( async (userCredential) => {
       // Signed in 
@@ -26,7 +30,6 @@ export function signIn(email, password){
     })
     .catch((error) => {
       const errorCode = error.code;
-      const errorMessage = error.message;
       dispatch(userSlice.actions.SET_ERROR(errorCode))
    
     });
@@ -35,6 +38,10 @@ export function signIn(email, password){
 }
 export function signthisOut(){
     return (dispatch)=>{
+        if (!auth) {
+          dispatch(userSlice.actions.SIGN_OUT())
+          return
+        }
         signOut(auth).then(() => {
             dispatch(userSlice.actions.SIGN_OUT())
           }).catch((error) => {

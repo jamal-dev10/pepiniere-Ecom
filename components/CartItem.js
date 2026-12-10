@@ -53,10 +53,11 @@ function CartItem({ item, variants}) {
 
           <label htmlFor="quantity" className="md:block hidden">
             Quantity
-            <button onClick={reduceQuantity} className="bg-gray-50 focus:outline-none py-1 w-8 ml-2 border-r-gray-200 border-r   hover:bg-gray-200">
+            <button suppressHydrationWarning onClick={reduceQuantity} className="bg-gray-50 focus:outline-none py-1 w-8 ml-2 border-r-gray-200 border-r   hover:bg-gray-200">
               -
             </button>
             <input
+              suppressHydrationWarning
               max="99"
               type="number"
               className="bg-gray-50 focus:outline-none py-1 px-2 w-10 text-center"
@@ -64,14 +65,14 @@ function CartItem({ item, variants}) {
               onBlur={editQuantity}
               
             />
-            <button onClick={increaseQuantity} className="bg-gray-50 focus:outline-none py-1 w-8 border-l-gray-200 border-l  hover:bg-gray-200">
+            <button suppressHydrationWarning onClick={increaseQuantity} className="bg-gray-50 focus:outline-none py-1 w-8 border-l-gray-200 border-l  hover:bg-gray-200">
               +
             </button>
           </label>
         </div>
       </div>
       <div className="flex flex-col justify-between items-end">
-        <button onClick={removeItem} className="transition hover:bg-[#7c7c7c2c] p-3 rounded-sm"><img src="/icons/trash-icon-black.svg" className="w-7" alt="" /></button>
+        <button suppressHydrationWarning onClick={removeItem} className="transition hover:bg-[#7c7c7c2c] p-3 rounded-sm"><img src="/icons/trash-icon-black.svg" className="w-7" alt="" /></button>
         <p className="ml-10 text-lg">total : <span className=" font-normal">{(item.quantity * item.price ).toFixed(2)} $</span></p>
         
       </div>

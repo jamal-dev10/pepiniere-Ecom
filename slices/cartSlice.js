@@ -30,15 +30,14 @@ const cartSlice = createSlice({
             
         },
         ADD_TO_CART(state, {payload}){
-            if(state.cartItems.find((item)=> item.id == payload.id)){
-                state.cartItems.find((item)=> item.id == payload.id).quantity++
+            const addQty = parseInt(payload.quantity, 10) || 1
+            const existing = state.cartItems.find((item)=> item.id == payload.id)
+            if(existing){
+                existing.quantity = (parseInt(existing.quantity, 10) || 1) + addQty
                 localStorage.setItem('cart', JSON.stringify(state.cartItems))
-
             }else {
-               state.cartItems.push(payload)
+               state.cartItems.push({...payload, quantity: addQty})
                localStorage.setItem('cart', JSON.stringify(state.cartItems))
-
-
             }
         },
         

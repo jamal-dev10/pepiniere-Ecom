@@ -1,207 +1,165 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
-import {useRef, useState} from 'react'
 
-function FiltersSection({takeFilters, takeSearch}) {
-    let [showFilter, setShowFilter] = useState(false)
-    const search = useRef()
-    const minPrice = useRef()
-    const maxPrice = useRef()
-    const scc = useRef()
-    const csp = useRef()
-    const sp = useRef()
-    const rce = useRef()
-    const pl = useRef()
+const CATEGORY_OPTIONS = [
+  { key: 'csp', label: 'Curly Spider Plant' },
+  { key: 'sp', label: 'Snake plant' },
+  { key: 'pl', label: 'Peace Lily' },
+  { key: 'scc', label: 'Succulent' },
+  { key: 'rce', label: 'Red Chinese evergreen' },
+]
 
+function FiltersSection({ filters, onChangeFilters, onReset }) {
+  const [showFilter, setShowFilter] = useState(false)
 
-    function filter(){
-        setShowFilter(false)
-        takeFilters({search : search.current.value, min : minPrice.current.value, max : maxPrice.current.value, scc : scc.current.checked, csp : csp.current.checked, sp : sp.current.checked, rce : rce.current.checked, pl :pl.current.checked})
-    }
-    function filterS(){
+  const hasActiveFilters = Boolean(
+    filters.search ||
+    filters.min ||
+    filters.max ||
+    filters.csp ||
+    filters.sp ||
+    filters.pl ||
+    filters.scc ||
+    filters.rce
+  )
 
-        takeSearch(search.current.value)
-        setShowFilter(false)
-    }
+  function updateField(key, value) {
+    onChangeFilters({ ...filters, [key]: value })
+  }
+
+  const filterFormContent = (idPrefix) => (
+    <div className='p-6 md:p-8 border border-stone-200 rounded-lg bg-white'>
+      <div className='pt-2 pb-6 flex items-baseline justify-between'>
+        <div>
+          <h1 className='text-black text-3xl'>Shop</h1>
+          <p className='text-[#7D916C] text-xl'>filters</p>
+        </div>
+        {hasActiveFilters && (
+          <button
+            suppressHydrationWarning
+            type="button"
+            onClick={() => {
+              onReset()
+              setShowFilter(false)
+            }}
+            className='text-sm text-[#7D916C] hover:text-[#58674c] underline cursor-pointer'
+          >
+            Reset all
+          </button>
+        )}
+      </div>
+
+      <div className="w-full relative mb-8">
+        <input
+          suppressHydrationWarning
+          className='h-12 w-full transition-all pr-12 appearance-none rounded-md py-2 px-4 leading-tight focus:outline-none bg-[#d9d9d927] border border-transparent focus:border-[#7D916C]/40 text-base text-black focus:bg-[#d9d9d941] hover:bg-[#d9d9d941]'
+          id={`${idPrefix}-search`}
+          type="text"
+          placeholder="Search plants..."
+          value={filters.search}
+          onChange={(e) => updateField('search', e.target.value)}
+        />
+        <span className='py-3 px-3 rounded-md absolute right-0 top-0 pointer-events-none'>
+          <img className="w-5" src="/icons/search-icon-black.svg" alt="" />
+        </span>
+      </div>
+
+      <div className='text-base mb-8'>
+        <p className='text-black text-lg mb-4 font-normal'>Categories</p>
+        <div className='flex flex-col gap-3'>
+          {CATEGORY_OPTIONS.map((cat) => (
+            <label
+              key={cat.key}
+              htmlFor={`${idPrefix}-${cat.key}`}
+              className='flex items-center gap-3 cursor-pointer hover:text-black transition-colors select-none'
+            >
+              <input
+                suppressHydrationWarning
+                type="checkbox"
+                id={`${idPrefix}-${cat.key}`}
+                checked={Boolean(filters[cat.key])}
+                onChange={(e) => updateField(cat.key, e.target.checked)}
+                className='accent-[#7D916C] w-4 h-4 cursor-pointer'
+              />
+              <span>{cat.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className='mb-8'>
+        <p className='text-black text-lg mb-4 font-normal'>Price</p>
+        <div className='flex gap-3 items-center justify-between'>
+          <div className='text-base flex items-center gap-2'>
+            <label htmlFor={`${idPrefix}-min`}>Min</label>
+            <input
+              suppressHydrationWarning
+              type="number"
+              id={`${idPrefix}-min`}
+              value={filters.min}
+              onChange={(e) => updateField('min', e.target.value)}
+              placeholder="0"
+              className='bg-[#d9d9d927] focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:outline-none rounded-md h-10 w-24 px-3 text-base text-black tabular-nums'
+            />
+          </div>
+          <div className='text-base flex items-center gap-2'>
+            <label htmlFor={`${idPrefix}-max`}>Max</label>
+            <input
+              suppressHydrationWarning
+              type="number"
+              id={`${idPrefix}-max`}
+              value={filters.max}
+              onChange={(e) => updateField('max', e.target.value)}
+              placeholder="99"
+              className='bg-[#d9d9d927] focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:outline-none rounded-md h-10 w-24 px-3 text-base text-black tabular-nums'
+            />
+          </div>
+        </div>
+      </div>
+
+      <button
+        suppressHydrationWarning
+        type="button"
+        onClick={() => setShowFilter(false)}
+        className="seconde:hidden w-full font-normal transition bg-[#7D916C] hover:bg-[#657457] text-white py-3 px-6 text-[17px] rounded-md cursor-pointer"
+      >
+        Apply filters
+      </button>
+    </div>
+  )
 
   return (
     <>
-     {showFilter && <div className='text-[#7f7f7f] pt-20 justify-around w-full flex fixed seconde:hidden top-20 bg-white min-h-screen'>
-       
-       <div className='p-5 border rounded-md'>
-       <div className=' pt-2 pb-3 '>
-            <h1 className='text-black text-3xl'>Shop</h1>
-           <p className='text-[#7D916C] text-2xl'>filters</p>
-       </div>
-       
-       <div className="w-full relative mb-8">
-       
-       
-       <input
-         className='h-12 w-full transition-all pr-20 appearance-none  rounded-md py-2 px-4  leading-tight focus:outline-none bg-[#d9d9d927] border-gray-200 text-lg text-black focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:border-none'
-         id="inline-full-name"
-         type="text"
-         placeholder="Search"
-         ref={search}
-       />
-       <button onClick={filterS} className=' bg-[#bcbcbc41] hover:bg-[#aaaaaa48] py-3 px-3 rounded-md absolute right-0 top-0'>
-       <img
-         className="w-6"
-         src="/icons/search-icon-black.svg"
-         alt=""
-       />
-       </button>
-     </div>
-     
-       <div className='text-lg mb-10'>
-           <p className='text-black text-xl mb-5 font-normal'>Categories</p>
-           <div className='flex gap-4 items-center flex-wrap'>
-                <div className='flex items-center gap-2'>
-               <input type="checkbox" name="" id="something" ref={csp}/>
-               <label htmlFor="something">Curly Spider Plant</label>
-           </div>
-           <div className='flex items-center gap-2'>
-               <input type="checkbox" name="" id="something2" ref={sp}/>
-               <label htmlFor="something2">Snake plant</label>
-           </div>
-           <div className='flex items-center gap-2'>
-               <input type="checkbox" name="" id="something3" ref={pl}/>
-               <label htmlFor="something3">Peace Lily</label>
-           </div>
-           <div className='flex items-center gap-2'>
-               <input type="checkbox" name="" id="something4" ref={scc}/>
-               <label htmlFor="something4">Succulent</label>
-           </div>
-           <div className='flex items-center gap-2'>
-               <input type="checkbox" name="" id="something5" ref={rce}/>
-               <label htmlFor="something5">Red Chinese evergreen</label>
-           </div>
-       
-           </div>
-          
-           
-       </div>
-       <div className='mb-8'>
-           <p className='text-black text-xl mb-5 font-normal'>Price</p>
-           <div className='flex gap-2 items-center justify-around'>
-               <div className='text-lg'>
-                   <label htmlFor="min" className='mr-3'>Min</label>
-                   <input ref={minPrice} type="number" name="min" id="min"  className='bg-[#d9d9d927] focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:outline-none rounded-md h-10 w-24 px-2 text-lg'/>
-               </div>
-                <div className='text-lg'>
-                   <label htmlFor="max" className='mr-3'>Max</label>
-                   <input ref={maxPrice} type="number" name="max" id="max" className='bg-[#d9d9d927] focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:outline-none rounded-md h-10 w-24 px-2 text-lg'/>
-                </div>
-                
-           </div>
+      {showFilter && (
+        <div className='text-[#7f7f7f] pt-6 px-4 justify-center w-full flex fixed seconde:hidden top-20 left-0 right-0 bottom-0 bg-white z-40 overflow-y-auto'>
+          <div className='w-full max-w-md'>{filterFormContent('mobile')}</div>
+        </div>
+      )}
 
-          
-           
-       </div>
-      
-       <button onClick={filter} className=" w-full font-normal transition hover:bg-[#657457] hover:text-white border-[#7D916C] border text-[#7D916C]  py-3 px-6 text-[18px] rounded-md">filter</button>
-
-       </div>
-       </div>}
-    <div className='seconde:hidden text-black  flex  text-xl px-1 text-md z-10'>
-        
+      <div className='seconde:hidden text-black flex text-xl px-1 z-10'>
         <div className='flex justify-between w-full'>
-        <div className='flex bg-gray-100 py-2 px-4 gap-2 rounded-md cursor-pointer'>
-        <img className='w-5 rotate-180' src="/icons/arrow-icon.svg" ></img>
-            <Link href="/"> 
-           
-                <p>Back</p>
-            </Link></div>
-       
-            <div onClick={()=> setShowFilter(!showFilter)} className='flex bg-gray-100 py-2 px-4 gap-2 rounded-md cursor-pointer'>
-                 <img className='w-5' src="/icons/filters-icon-black.svg" ></img>
-                <p>Filter</p>
+          <Link href="/">
+            <div className='flex bg-gray-100 hover:bg-gray-200 transition py-2 px-4 gap-2 rounded-md cursor-pointer items-center'>
+              <img className='w-5 rotate-180' src="/icons/arrow-icon.svg" alt="Back" />
+              <p>Back</p>
             </div>
-          
+          </Link>
+
+          <button
+            suppressHydrationWarning
+            type="button"
+            onClick={() => setShowFilter(!showFilter)}
+            className='flex bg-gray-100 hover:bg-gray-200 transition py-2 px-4 gap-2 rounded-md cursor-pointer items-center'
+          >
+            <img className='w-5' src="/icons/filters-icon-black.svg" alt="Filter" />
+            <span>Filter</span>
+          </button>
         </div>
-        
-       
-    </div>
-    <div className=' text-[#7f7f7f] justify-around flex-1 seconde:block hidden'>
-       
-        <div className='p-10 border rounded-md'>
-        <div className=' pt-4 pb-10 '>
-             <h1 className='text-black text-3xl'>Shop</h1>
-            <p className='text-[#7D916C] text-2xl'>filters</p>
-        </div>
-        
-        <div className="w-full relative mb-16">
-        
-        
-        <input
-          className='h-12 w-full transition-all pr-20 appearance-none  rounded-md py-2 px-4  leading-tight focus:outline-none bg-[#d9d9d927] border-gray-200 text-lg text-black focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:border-none'
-          id="inline-full-name"
-          type="text"
-          placeholder="Search"
-          ref={search}
-        />
-        <button onClick={filterS} className=' bg-[#bcbcbc41] hover:bg-[#aaaaaa48] py-3 px-3 rounded-md absolute right-0 top-0'>
-        <img
-          className="w-6"
-          src="/icons/search-icon-black.svg"
-          alt=""
-        />
-        </button>
       </div>
-      
-        <div className='text-lg mb-10'>
-            <p className='text-black text-xl mb-5 font-normal'>Categories</p>
-            <div className='flex gap-4 items-center flex-wrap'>
-                 <div className='flex items-center gap-2'>
-                <input type="checkbox" name="" id="something" ref={csp}/>
-                <label htmlFor="something">Curly Spider Plant</label>
-            </div>
-            <div className='flex items-center gap-2'>
-                <input type="checkbox" name="" id="something2" ref={sp}/>
-                <label htmlFor="something2">Snake plant</label>
-            </div>
-            <div className='flex items-center gap-2'>
-                <input type="checkbox" name="" id="something3" ref={pl}/>
-                <label htmlFor="something3">Peace Lily</label>
-            </div>
-            <div className='flex items-center gap-2'>
-                <input type="checkbox" name="" id="something4" ref={scc}/>
-                <label htmlFor="something4">Succulent</label>
-            </div>
-            <div className='flex items-center gap-2'>
-                <input type="checkbox" name="" id="something5" ref={rce}/>
-                <label htmlFor="something5">Red Chinese evergreen</label>
-            </div>
-        
-            </div>
-           
-            
-        </div>
-        <div className='mb-16'>
-            <p className='text-black text-xl mb-5 font-normal'>Price</p>
-            <div className='flex gap-2 items-center justify-around'>
-                <div className='text-lg'>
-                    <label htmlFor="min" className='mr-3'>Min</label>
-                    <input ref={minPrice} type="number" name="min" id="min"  className='bg-[#d9d9d927] focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:outline-none rounded-md h-10 w-24 px-2 text-lg'/>
-                </div>
-                 <div className='text-lg'>
-                    <label htmlFor="max" className='mr-3'>Max</label>
-                    <input ref={maxPrice} type="number" name="max" id="max" className='bg-[#d9d9d927] focus:bg-[#d9d9d941] hover:bg-[#d9d9d941] focus:outline-none rounded-md h-10 w-24 px-2 text-lg'/>
-                 </div>
-                 
-            </div>
 
-           
-            
-        </div>
-       
-        <button onClick={filter} className=" w-full font-normal transition hover:bg-[#657457] hover:text-white border-[#7D916C] border text-[#7D916C]  py-3 px-6 text-[18px] rounded-md">filter</button>
-
-        </div>
-        
-    </div>
-   
-    
+      <div className='text-[#7f7f7f] justify-around flex-1 seconde:block hidden'>
+        {filterFormContent('desktop')}
+      </div>
     </>
   )
 }

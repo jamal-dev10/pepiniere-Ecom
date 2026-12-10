@@ -24,7 +24,7 @@ function Payement() {
         
       },[cartItems])
       const paypalOptions = {
-        "client-id": "AaG_Pr3VL4M7bv1JrbgXGvYeW4yG90pFt-tTel0qe2VhRx5SqgkMsBERBnPQ4ZsydL2DQbNHvyuxdDKG",
+        "client-id": process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "sb",
         currency: "USD",
        
     };
@@ -56,7 +56,7 @@ function Payement() {
                 <PayPalScriptProvider options={paypalOptions}>
             <PayPalButtons disabled={lockPayement}  style={{ layout: "vertical", color:"silver" }} createOrder={paypalOrder} onApprove={paypalApprove}/>
             </PayPalScriptProvider>
-                <Link href={{pathname : '/plants'}}><button className='border-[0.7px] border-[#7D916C] py-2 px-4 text-[#7D916C] hover:bg-[#7D916C] hover:text-white transition'>Back to Plants</button></Link>
+                <Link href={{pathname : '/plants'}}><button suppressHydrationWarning className='border-[0.7px] border-[#7D916C] py-2 px-4 text-[#7D916C] hover:bg-[#7D916C] hover:text-white transition'>Back to Plants</button></Link>
            
         </div>
            

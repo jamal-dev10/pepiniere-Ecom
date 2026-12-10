@@ -10,10 +10,15 @@ function PhoneApp() {
   const [done, setDone] = useState(false)
   const [eError, setEError] = useState(false)
   async function submitEmail(){
-    const emailsRef = collection(db, "emails")
-    
     if(theEmail != '' && theEmail.includes('.')){
-      await addDoc(emailsRef, {email : theEmail})
+      if (db) {
+        try {
+          const emailsRef = collection(db, "emails")
+          await addDoc(emailsRef, {email : theEmail})
+        } catch (err) {
+          console.warn('[AI Studio] Could not save newsletter email to Firestore', err)
+        }
+      }
       setDone(true)
       setEError(false)
     }else {
@@ -36,6 +41,7 @@ function PhoneApp() {
             alt=""
           />
           <input
+            suppressHydrationWarning
             className={`${done && 'hidden'} z-30 h-14 w-full transition-all pl-12 md:pr-20 appearance-none  rounded-full py-3 md:text-lg text-md focus:outline-none bg-[#d9d9d927] border-gray-200 text-black focus:bg-[#d9d9d941] placeholder:text-gray-400 hover:bg-[#d9d9d941] focus:border-none`}
             id="inline-full-name"
             type="email"
@@ -43,7 +49,7 @@ function PhoneApp() {
             value={theEmail}
             onChange={(e)=> setTheEmail(e.target.value)}
           />
-          <button onClick={submitEmail} className={`${done && 'hidden'} text-white bg-[#7D916C] hover:bg-[#677759] transition rounded-full absolute px-4 py-3 md:right-1 md:top-1 top-16 right-20`}>
+          <button suppressHydrationWarning onClick={submitEmail} className={`${done && 'hidden'} text-white bg-[#7D916C] hover:bg-[#677759] transition rounded-full absolute px-4 py-3 md:right-1 md:top-1 top-16 right-20`}>
             Subscribe
           </button>
           {eError &&<p className='text-red-500 z-30'>* email is invalid.</p>}
@@ -58,7 +64,7 @@ function PhoneApp() {
             <div className='w-1/2'>
             <h1 className=' text-xl md:text-4xl mb-4'>Use our android app for a different shopping experience !</h1>
             <p className='text-gray-400 md:mb-20 mb-5 md:text-lg'>Now you can bookmark and buy your favorite plants on your phone . it’s available on Playstore !</p>
-            <button className='text-white bg-[#7D916C] hover:bg-[#677759] transition text-md md:text-lg md:px-3 px-2 py-3'>
+            <button suppressHydrationWarning className='text-white bg-[#7D916C] hover:bg-[#677759] transition text-md md:text-lg md:px-3 px-2 py-3'>
             Download for Android
           </button>
             </div>

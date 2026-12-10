@@ -46,7 +46,7 @@ function Cart({setShow}) {
 
   return (
     <motion.div variants={animeParent} initial="hidden" animate="shown" exit="exit"  className="fixed w-full seconde:w-[570px] z-50 text-black bg-white top-0 right-0 min-h-screen shadow-lg pt-5 px-5 md:px-8">
-          <button onClick={setShow} className={`w-16 h-16  p-3 transition hover:bg-[#7c7c7c2c]`}>
+          <button suppressHydrationWarning onClick={setShow} className={`w-16 h-16  p-3 transition hover:bg-[#7c7c7c2c]`}>
             <img className="w-20" src='/icons/remove-icon-black.svg' alt="" />
           </button>
           
@@ -54,12 +54,12 @@ function Cart({setShow}) {
             
             {cartItems.length ? cartItems.map(item=>{
                return (<CartItem variants={animeChildren} initial="hidden" animate="shown" item={item} key={item.id}/>)
-            }) : <div onClick={setShow} className='text-gray-500 h-full flex flex-col gap-10 justify-center items-center text-3xl text-center'>You still haven&apos;t added anything to the cart yet :&apos;( <Link href="/plants"><button className="md:px-10 md:rounded-md transition  bg-[#7D916C] hover:bg-[#6e805e] text-white border border-[#7D916C] py-5 text-[18px]">
+            }) : <div onClick={setShow} className='text-gray-500 h-full flex flex-col gap-10 justify-center items-center text-3xl text-center'>You still haven&apos;t added anything to the cart yet :&apos;( <Link href="/plants"><button suppressHydrationWarning className="md:px-10 md:rounded-md transition  bg-[#7D916C] hover:bg-[#6e805e] text-white border border-[#7D916C] py-5 text-[18px]">
             View the plants 
           </button></Link></div> }
           </div>
          {cartItems.length ? ( <div className='mt-3 flex justify-between items-center p-3 rounded-md bg-gray-50 '>
-            <Link href={{pathname : userConnected ? '/checkout' : '/login'}}><button onClick={setShow} className='px-6 py-4 bg-[#7D916C] text-white md:text-[18px] text-[16px]'>Check out</button></Link>
+            <Link href={{pathname : userConnected ? '/checkout' : '/login'}}><button suppressHydrationWarning onClick={setShow} className='px-6 py-4 bg-[#7D916C] text-white md:text-[18px] text-[16px]'>Check out</button></Link>
             <p className='text-black font-semibold md:text-[20px] text-[17px]'>TOTAL : {total.toFixed(2)}$</p>
           </div>): ''}
           </motion.div>

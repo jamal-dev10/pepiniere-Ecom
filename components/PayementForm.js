@@ -43,25 +43,25 @@ useEffect(()=>{
     <div className='flex gap-4 mb-6'>
         <div className='flex flex-col  w-full'>
             <label >First</label>
-            <input className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setFirst(e.target.value)} type="text" name="f-name" />
+            <input suppressHydrationWarning className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setFirst(e.target.value)} type="text" name="f-name" />
         </div>
         <div className='flex flex-col  w-full'>
             <label >Last</label>
-            <input className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setLast(e.target.value)} type="text" name="l-name" />
+            <input suppressHydrationWarning className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setLast(e.target.value)} type="text" name="l-name" />
         </div>
     </div>
     <div className='flex flex-col mb-6'>
         <label >Street</label>
-        <input type="text" className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setStreet(e.target.value)} name="address" />
+        <input suppressHydrationWarning type="text" className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setStreet(e.target.value)} name="address" />
     </div>
     <div className='flex gap-4 mb-16'>
         <div className='flex flex-col'>
             <label >City</label>
-            <input type="text" className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setCity(e.target.value)} name="city" />
+            <input suppressHydrationWarning type="text" className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setCity(e.target.value)} name="city" />
         </div>
         <div className='flex flex-col'>
             <label >Country</label>
-            <input type="datalist" list='countries' className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setCountry(e.target.value)} name="country" />
+            <input suppressHydrationWarning type="datalist" list='countries' className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setCountry(e.target.value)} name="country" />
             <datalist id='countries'>
                 {countries.map((country, index)=>{
                     return (<option key={index} value={country.name.common}>{country.name.common}</option>)
@@ -70,7 +70,7 @@ useEffect(()=>{
         </div>
         <div className='flex flex-col'>
             <label >Zip</label>
-            <input type="text" className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setZip(e.target.value)} name="zip" />
+            <input suppressHydrationWarning type="text" className={`bg-gray-100 focus:bg-gray-200 hover:bg-gray-200 px-2 py-2 outline-none  w-full`} onChange={(e)=>setZip(e.target.value)} name="zip" />
         </div>
     </div>
   
